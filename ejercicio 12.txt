@@ -1,0 +1,51 @@
+Comment*
+Actividad 12
+1.Un personaje recibe 3 golpes seguidos.
+  Cada golpe causa un daño distinto.
+  Calcula el daño total recibido.
+2.Si el daño total es menor a 50(daño_total<50),
+  imprime "Armadura intacta.
+3.Si el daño total es mayor o igual a 50,
+  resta 10 al total e imprime el total.
+4.Final:Imprimir siempre "Estado de combate actualizado".
+*
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 10 Dup(?)
+.Data
+	datoAComparar DWord 60
+	titulo1 Byte "Armadura", 0 ;titulo de la primera ventana
+	titulo2 Byte "Combate", 0 ;titulo de la segunda ventana
+	msj_intacta Byte "Armadura intacta", 0 ;mensaje si no hay daño
+	msj_dano Byte "Daño con descuento: ", 0 ;mensaje si hay daño
+	msj_final Byte "Estado de combate actualizado", 0 ;mensaje final
+	dano1 DWord 40 ;valor1=10
+	dano2 DWord 40 ;valor2=10
+	dano3 DWord 40 ;valor3=10
+	dano_total DWord 0
+.Code
+
+start:
+	Mov Eax, dano1 ;eax adquiere el valor de dano1(10)(eax=10)
+	Add Eax, dano2 ;se suma el valor de daño2(10) a eax (eax=10+10)
+	Add Eax, dano3 ;se suma el valor de daño3(10) a eax (eax=20+10)
+	Mov dano_total, Eax ;daño_total adquiere el valor de eax(30)
+	Cmp Eax, datoAComparar ;se compara eax(30) con datoAComparar(60)
+	Jl intacta ;en caso de que se cumpla, salta a ese bloque
+	;si no se cumple la condicion
+	Sub Eax, 10 ;se resta 10 a eax
+	Mov dano_total, Eax 
+	Invoke dwtoa, Eax, Addr ResultadoEnTexto ;convertir numero a texto
+	;mostrar daño
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo1, MB_OK
+	Jmp final ;saltar al final
+intacta:
+	;si el daño es menor a 60, muestra armadura intacta
+	Invoke MessageBox, 0, Addr msj_intacta, Addr titulo1, MB_OK
+final:
+	;mostrar mensaje estado de combate actualizado
+	Invoke MessageBox, 0, Addr msj_final, Addr titulo2, MB_OK
+	Invoke ExitProcess, 0 ;cierra el programa
+End start
+

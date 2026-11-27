@@ -1,0 +1,50 @@
+Comment{
+Actividad 21
+1.Un jugador derrota a 4 enemigos del mismo rango. 
+  Cada enemigo otorga una cantidad de experiencia distinta.
+  Calcula la experiencia total ganada.
+2.Si la experiencia acumulada es mayor o igual a 120 (exp >= 120),
+  aumenta 1 nivel al personaje e imprime "Subiste de nivel!".
+3.Si es menor a 120, imprime "Puntos acumulados: nivel insuficiente" y el total.
+4.Final: Imprimir siempre "Guardando progreso del juego"
+{
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+;valores de la experiencia otorgada y la experiencia total
+	enemigo1 DWord 30
+	enemigo2 DWord 40
+	enemigo3 DWord 20
+	enemigo4 DWord 50
+	exp DWord 0
+;titulo y textos que se muestran en la caja de textos
+	titulo Byte "experiencia ", 0
+	msj_subida Byte "¡Subiste de nivel!", 0
+	msj_insuficiente Byte "Puntos acumulados: nivel insuficient.e", 0
+	msj_final Byte "Guardando progreso del juego.", 0
+.Code
+
+start:
+	Move Eax, enemigo1 ;eax adquiere el valor de enemigo1
+	Add Eax, enemigo2 ;se suma el valor de enemigo2
+	Add Eax, enemigo3 ;se suma el valor de enemigo3
+	Add Eax, enemigo4 ;se suma el valor de enemigo4
+	Move exp, Eax ;exp adquiere el valor de eax
+	Cmp exp, 120 ;exp se compara con 120
+	Jge subida ;se crea un bloque
+;bloque que se ejecuta si exp es menor a 120
+	;se muestra un mensaje y el la suma de las experiencias(enemigo1,2,3 y 4)
+	Invoke MessageBox, 0, Addr msj_insuficiente, Addr titulo, MB_OK
+	Invoke dwtoa, exp, Addr ResultadoEnTexto
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo, MB_OK
+	Jmp final ;salto al final
+;bloque que se ejecuta si exp es mayor o igual a 120
+subida:
+	Invoke MessageBox, 0, Addr msj_subida, Addr titulo, MB_OK
+;bloque que se ejecuta al final del programa
+final:
+	Invoke MessageBox, 0, Addr msj_final, Addr titulo, MB_OK
+	Invoke ExitProcess, 0 ;se cierra el programa
+End start

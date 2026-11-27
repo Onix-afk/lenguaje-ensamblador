@@ -1,0 +1,30 @@
+Comment-
+Actividad 5
+sumar 3 al valor inicial de Eax y multiplicarlo por 10
+Actividad 5.1
+Pasar a variable el valor inicial de Eax
+-
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+	titulo Byte "ejercicio 5", 0 ;titulo de la caja de texto
+	Numero DWord 3H ;numero se declara como 3
+	inicial DWord 2H ;inicial se declara como 2
+	operador DWord 0AH ; operador se declara como 10
+	Resultado DWord 0H ;resultado va a mostrar el resultado de la multiplicacion se declara 0
+.Code
+
+start:
+	Mov Eax, inicial ;eax se declara con el valor
+	Add Eax, Numero ;a eax se le suma el valor de numero
+	IMul Eax, operador ;a eax se le multiplica por el valor de operador
+	Mov Resultado, Eax ;el valor de eax se guarda en resultado
+;se convierte el resultado a texto
+	Invoke dwtoa, Resultado, Addr ResultadoEnTexto
+;se crea la caja de texto 
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo, MB_OK
+;se cierra el programa
+	Invoke ExitProcess, 0
+End start

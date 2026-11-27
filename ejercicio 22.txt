@@ -1,0 +1,48 @@
+Comment{
+Actividad22
+1.Un estudiante cursa 3 materias modulares que tienen
+  diferente valor en créditos(variable creditos_materia).
+  Calcula el avance sumado.
+2.Si los créditos acumulados son mayor o igual a 45 
+  (creditos >= 45), imprime "Habilitado para tramite de servicio social".
+3.Si es menor a 45, imprime "Creditos pendientes para liberacion".
+4.Final: Imprimir siempre "Consulta de expediente concluida"
+{
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+;valores de los creditos de las materias y el total
+	creditos_materia1 DWord 10
+	creditos_materia2 DWord 15
+	creditos_materia3 DWord 5
+	creditos DWord 0
+;titulo y textos que aparecen en la caja de mensajes
+	titulo Byte "Creditos", 0
+	msj_servicio Byte "Habilitado para tramite de servicio social", 0
+	msj_liberacion Byte "Creditos pendientes para liberacion", 0
+	msj_final Byte "Consulta de expediente concluida", 0
+.Code
+
+start:
+	Mov Eax, creditos_materia1 ;eax adquiere el primer valor
+	Add Eax, creditos_materia2 ;se suma el segundo valor
+	Add Eax, creditos_materia3 ;se suma el tercer valor
+	Mov creditos, Eax ;creditos adquiere el valor total
+	Cmp creditos, 45 ;creditos se compara con 45
+	Jge servicio ;se crea un bloque
+;bloque que se ejecuta si creditos es menor a 45
+	;se muestra un mensaje
+	Invoke MessageBox, 0, Addr msj_liberacion, Addr titulo, MB_OK
+	Jmp final ;salto al final
+;bloque que se ejecuta si creditos es mayor o igual a 45
+servicio:
+	;se muestra un mensaje
+	Invoke MessageBox, 0, Addr msj_servicio, Addr titulo, MB_OK
+;bloque que se ejecuta al final
+final:
+	;mensaje de despedida
+	Invoke MessageBox, 0, Addr msj_final, Addr titulo, MB_OK
+	Invoke ExitProcess, 0 ;se cierra el programa
+End start

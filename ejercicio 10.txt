@@ -1,0 +1,36 @@
+Comment*
+Actividad 10
+Si una persona es menor de edad imprimir "No puede pasar"
+y en caso de que si sea mayor de edad "Si puede pasar"
+*
+.Const
+
+.Data?
+
+.Data
+	titulo Byte "acceso", 0 ;titulo de la caja de texto
+	Edad DWord 13H ;19
+	;mensajes de la caja de texto
+	mayor_edad Byte "si puede pasar", 0
+	menor_edad Byte "no puede pasar", 0
+	adios Byte "Adios", 0
+.Code
+
+start:
+	Mov Eax, Edad ;eax adquiere el valor de edad
+	Cmp Eax, 18 ;compara eax con 18
+	Jl ejecuta_bloque ; si eax es menor, salta a ese bloque
+	;else
+	;muestra mensaje "si puede pasar"
+	Invoke MessageBox, 0, Addr mayor_edad, Addr titulo, MB_OK
+	Jmp salida ;salta a el final para no ejecutar el otro bloque
+ejecuta_bloque: ;if eax < 18
+    ;muestra mensaje "no puede pasar
+	Invoke MessageBox, 0, Addr menor_edad, Addr titulo, MB_OK
+	Invoke ExitProcess, 0 ;termina el programa
+salida:
+	;muestra mensaje de despedida
+	Invoke MessageBox, 0, Addr adios, Addr titulo, MB_OK
+	Invoke ExitProcess, 0 ;termina el programa
+End start
+

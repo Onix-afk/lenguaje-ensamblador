@@ -1,0 +1,21 @@
+Comment{
+Actividad 1
+crea un nuevo programa que imprima tu nombre
+{
+.Const
+
+.Data?
+
+.Data
+;se crea el titulo del mensaje
+	Titulo Byte "Saludo", 0
+;se crea el mensaje
+	Mensaje Byte "Hola Isaac", 0
+.Code
+
+start:
+;se crea el messagebox y se le añade el titulo y el mensaje
+	Invoke MessageBox, 0, Addr Mensaje, Addr Titulo, MB_OK
+;se cierra el programa
+	Invoke ExitProcess, 0
+End start

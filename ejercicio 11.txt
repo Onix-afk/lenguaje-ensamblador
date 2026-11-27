@@ -1,0 +1,44 @@
+Comment*
+Actividad 11
+1.Un cliente compra 4 veces el mismo producto,
+  el costo del producto es una variable
+2.Si el total por los 4 productos es menor de 60,
+  entonces imprime "No hay descuento".
+3.En caso de que sea mayor a >=60 entonces 
+  descuenta 10 e imprime el total.
+4.Por ultimo un mensaje de "Vuelva pronto"
+*
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+	titulo Byte "Compra 4", 0
+	producto DWord 13H ;19 hexadecimal
+	multi DWord 4H ;4 hexadecimal
+	NoDesc Byte "No hay descuento", 0
+	adios Byte "Vuelva pronto", 0
+	resultado DWord 0H
+.Code
+
+start:
+	Mov Eax, producto ;eax adquiere el valor de producto(19)
+	IMul Eax, multi ;eax se multiplica por el valor de multi(4)
+	Cmp Eax, 60 ;eax se compara con 60
+	Jl sin_descuento ;si eax es menor a 60, salta a ese bloque
+	;else
+	Sub Eax, 10 ;si eax es mayor a 60 se resta 10
+	Mov resultado, Eax ;resultado adquiere el valor de eax
+	;convierte el valor a texto
+	Invoke dwtoa, resultado, Addr ResultadoEnTexto
+	;mostrar el resultado
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo, MB_OK
+	Jmp mensaje_vuelva ;saltar al mensaje final
+sin_descuento: ;if eax < 60
+	;mostrar mensaje "sin descuento"
+	Invoke MessageBox, 0, Addr NoDesc, Addr titulo, MB_OK
+mensaje_vuelva:
+	;mostrar mensaje de despedida
+	Invoke MessageBox, 0, Addr adios, Addr titulo, MB_OK
+	Invoke ExitProcess, 0 ;terminar programa
+End start

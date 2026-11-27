@@ -1,0 +1,41 @@
+;Actividad 3
+;suma 4 numeros
+.Const
+
+.Data?
+;Espacio reservado para guardar el resultado convertido a texto	
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+;
+	Titulo Byte "SUMA de 4", 0
+;primer numero a sumar: 5H=5 en decimal
+	NumeroUno DWord 5H
+;segundo numero a sumar: 9H=9 en decimal
+	NumeroDos DWord 9H
+;tercer numero a sumar: 0CH=12 en decimal
+	NumeroTres DWord 0CH
+;cuarto numero a sumar: 0EH=14 en decimal
+	NumeroCuatro DWord 0EH
+;inicia en 0H=0
+	Resultado DWord 0H
+.Code
+
+start:
+;mueve el valor del primer numero al registro EAX
+	Mov Eax, NumeroUno
+;suma el segundo numero al valor que esta en EAX 
+	Add Eax, NumeroDos
+;suma el tercer numero al valor que esta en EAX 
+	Add Eax, NumeroTres
+;suma el cuarto numero al valor que esta en EAX 
+	Add Eax, NumeroCuatro
+;guarda el resultado de EAX en la variable Resultado
+	Mov Resultado, Eax
+;convierte el numero entero a texto
+	Invoke dwtoa, Resultado, Addr ResultadoEnTexto
+;muestra una ventana emergente con el resultado
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr Titulo, MB_OK
+;termina el programa y cierra el proceso
+	Invoke ExitProcess, 0
+;indica donde comienza la ejecucion del programa
+End start

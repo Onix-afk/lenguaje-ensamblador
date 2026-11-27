@@ -1,0 +1,25 @@
+Comment-
+Actividad 6
+Restar 3 a 10 con sub
+-
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+	titulo Byte "Resta", 0 ;titulo de la caja de texto
+	Numero1 DWord 0AH ;numero1 se declara 10
+	Numero2 DWord 3H ;numero2 se declara 3
+	Resultado DWord 0H ;resultado se declara 0
+.Code
+
+start:
+	Mov Eax, Numero1 ;eax se declara con el valor de numero1
+	Sub Eax, Numero2 ;se resta el valor de numero2 a Eax
+	Mov Resultado, Eax ;el valor de eax se pasa a resultado
+	;caja de texto que muestra el resultado de la resta
+	Invoke dwtoa, Resultado, Addr ResultadoEnTexto
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+End start
+

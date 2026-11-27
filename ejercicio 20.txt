@@ -1,0 +1,50 @@
+Comment{
+1.Un puerto serie recibe 4 paquetes de red de distinto tamaño guardado en tam_paquete.
+  Calcula el espacio total ocupado.
+2.Si el tamaño total es menor o igual a 64 (buffer <= 64), imprime
+  "Buffer seguro: listo para procesar".
+3.Si es estrictamente mayor a 64, imprime "Riesgo de desbordamiento: descartando
+  paquete" y resta 16 al búfer e imprime el total.
+4.Final: Imprimir siempre "Canal libre"
+{
+.Const
+
+.Data?
+ 	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+;vslored de los tamaños y el total 
+	tam_paquete1 DWord 12
+	tam_paquete2 DWord 15
+	tam_paquete3 DWord 18
+	tam_paquete4 DWord 10
+	buffer DWord 0
+;textos y titulo que aparecen en las cajas de mensajes
+	titulo Byte "Paquetes", 0
+	msj_seguro Byte "Buffer seguro: listo para procesar.", 0
+	msj_riesgo Byte "Riesgo de desbordamiento: descartando paquete.", 0
+	msj_final  Byte "Canal libre.", 0
+.Code
+
+start:
+	Move Eax, tam_paquete1 ;eax adquiere el valor de tam_paquete1
+	Add Eax, tam_paquete2 ;se suma el valor de tam_paquete2
+	Add Eax, tam_paquete3 ;se suma el valor de tam_paquete3
+	Add Eax, tam_paquete4 ;se suma el valor de tam_paquete4
+	Move buffer, Eax ;el valor total lo adquiere buffer
+	Cmp buffer, 64 ;buffer se compara con 64
+	Jle seguro ;se crea un bloque
+;bloque que se ejecuta si bufer mayor a 64
+	Sub buffer, 16 ;se resta 16 a buffer
+	;se muestra un mensaje, el valor se convierte a texto y se muestra
+	Invoke MessageBox, 0, Addr msj_riesgo, Addr titulo, MB_OK
+	Invoke dwtoa, buffer, Addr ResultadoEnTexto
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo, MB_OK
+	Jmp final ;salto al fianl
+;bloque que se ejecuta si buffer es menor o igual a 64
+seguro:
+	Invoke MessageBox, 0, Addr msj_seguro, Addr titulo, MB_OK
+;bloque que se ejecuta al final del programa
+final:
+	Invoke MessageBox, 0, Addr msj_final, Addr titulo, MB_OK
+	Invoke ExitProcess, 0 ;se cierra el programa
+End start

@@ -1,0 +1,40 @@
+Comment*
+Actividad 7
+Traduce la siguiente expresión matemática a ensamblador
+Resultado=((A.B)+C)-D
+*
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+    ;es el titulo de la caja de texto
+	titulo Byte "ejercicio 7", 0
+	;numero1 es 5
+	Numero1 DWord 5H
+	;numero2 es 2
+	Numero2 DWord 2H
+	;numero3 es 7
+	Numero3 DWord 7H
+	;numero4 es 3
+	Numero4 DWord 3H
+	;resultado se declara en 0
+	Resultado DWord 0H
+.Code
+
+start:
+	;Eax agarra el valor de numero1
+	Mov Eax, Numero1
+	;se multiplica a Eax el valor de numero2
+	IMul Eax, Numero2
+	;se suma a Eax el valor de numero3
+	Add Eax, Numero3
+	;se resta a Eax el valor de numero4
+	Sub Eax, Numero4
+	;Resultado agarra el valor de Eax
+	Mov Resultado, Eax
+;caja de texto mostrando el resultado de la operacion
+	Invoke dwtoa, Resultado, Addr ResultadoEnTexto
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo, MB_OK
+	Invoke ExitProcess, 0
+End start

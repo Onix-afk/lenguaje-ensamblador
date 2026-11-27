@@ -1,0 +1,43 @@
+Comment*
+Actividad 9
+Dadas las dimensiones de un rectángulo,
+calcula de forma su perimetro y su area
+Perimetro= 2 x (base+altura)
+Area= base x altura
+*
+.Const
+
+.Data?
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+	titulo1 Byte "perimetro del rectangulo", 0 ;titulo de la caja de texto 1
+	titulo2 Byte "area del rectangulo", 0 ;titulo de la caja de texto 2
+	base DWord 0AH ;base se declara como 10
+	altura DWord 5H ;altura se declara como 5
+	dos DWord 2H ;dos se declara como 2
+	;area y perimetro van a mostrar los resultados asi que se declaran com 0
+	area DWord 0H 
+	perimetro DWord 0H
+.Code
+
+start:
+;perimetro
+	Mov Ebx, 0 ;acumulador
+	Mov Eax, base ;eax se declara con el valor de base
+	Add Eax, altura ;a eax se le suma el valor de altura (base+altura)
+	IMul Eax, dos ;a eax se le multiplica el valor de dos (2*(base+altura))
+	Add Ebx, Eax ;el valor de eax se pasa a ebx
+	Mov perimetro, Ebx ;el valor de ebx se pasa a perimetro
+;area
+	Mov Eax, base ;eax se declara con el valor de base
+	IMul Eax, altura ;a eax se le multiplica el valor de altura (base*altura)
+	Mov area, Eax ;el valor de ebx se pasa a area
+;caja de texto que muestra el resultado del perimetro
+	Invoke dwtoa, perimetro, Addr ResultadoEnTexto
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo1, MB_OK
+;caja de texto que muestra el resultado del area
+ 	Invoke dwtoa, area, Addr ResultadoEnTexto
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, Addr titulo2, MB_OK
+
+End start
+

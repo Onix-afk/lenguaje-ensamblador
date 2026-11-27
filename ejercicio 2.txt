@@ -1,0 +1,33 @@
+;Actividad 2
+;suma dos numeros
+.Const
+
+.Data?
+	;Espacio reservado para guardar el resultado convertido a texto
+	;5 bytes son suficientes Para números pequeños
+	ResultadoEnTexto Byte 5 Dup(?)
+.Data
+	;primer numero a sumar: 0AH=10 en decimal
+	NumeroUno DWord 0AH
+	;segundo numero a sumar: 0FH=15 en decimal
+	NumeroDos DWord 0FH
+	;variable donde guardamos el resultado de la suma
+	;inicia en 0H=0
+	Resultado DWord 0H
+.Code
+
+start:
+;mueve el valor del primer numero al registro EAX
+	Mov Eax, NumeroUno
+;Suma el segundo numero al valor que esta en EAX
+	Add Eax, NumeroDos
+;Guarda el resultado de EAX en la variable Resultado
+	Mov Resultado, Eax
+;Convierte el numero entero a texto
+	Invoke dwtoa, Resultado, Addr ResultadoEnTexto
+;muestra una ventana emergente con el resultado
+	Invoke MessageBox, 0, Addr ResultadoEnTexto, NULL, MB_OK
+;termina el programa y cierra el proceso
+	Invoke ExitProcess, 0
+;indica donde comienza la ejecucion del programa 
+End start
